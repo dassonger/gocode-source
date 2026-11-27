@@ -130,4 +130,4 @@ Edit the files under `Source/` with any text editor, then rebuild and reopen you
 | A file will not open | Check that it is a regular text file of 10 MB or less, in UTF-8 or UTF-16 with a byte-order mark. |
 | SSH works in Terminal but fails in the GoCode console | Check that the same destination, port, host trust, and credentials work with OpenSSH in batch mode. Use the Terminal option for interactive prompts. |
 
-GoCode credits **iliziroff** in its About panel. The available source snapshot contains no explicit license file. Check the applicable license with the project maintainer before redistributing a modified build.
+The available source snapshot contains no explicit license file. Check the applicable license with the project maintainer before redistributing a modified build.
