@@ -12,26 +12,26 @@ GoCode uses external tools for language execution. Install the tools for the lan
 
 ## Work in GoCode
 
-1. Drag files or a folder from Finder onto the window, or use **Файл** to open them. GoCode shows the project tree when you open a folder. Double-click a file to open it or a subfolder to expand it. Recent folders are listed under **Файл → Недавние папки**.
+1. Drag files or a folder from Finder onto the window, or use **File** to open them. GoCode shows the project tree when you open a folder. Double-click a file to open it or a subfolder to expand it. Recent folders are listed under **File → Recent Folders**.
 2. Use the top-right picker to switch between open files. The adjacent name and extension controls set the suggested filename for saving. A dot beside the filename marks unsaved changes. GoCode prompts before closing a file with unsaved changes.
 3. Press **⌘S** to save or **⌘Return** to run the active file. GoCode asks you to save a new or modified file before running it. The runner uses the open project folder as its working directory, or the file’s containing folder when no project is open.
 4. Read standard output, errors, and the exit code in the console. Type into the console input field and press **Return** to send a line to the running program. Press **⌘.** to stop it.
 
-The interface is mostly in Russian. The editor supports find, undo and redo, indentation copied from the preceding line, and lightweight syntax highlighting for code and markup. GoCode opens regular text files up to 10 MB and preserves supported encodings when saving, including UTF-8 and UTF-16 files with a byte-order mark.
+Menu names in this guide are English translations of the Russian labels shown in the app. The editor supports find, undo and redo, indentation copied from the preceding line, and lightweight syntax highlighting for code and markup. GoCode opens regular text files up to 10 MB and preserves supported encodings when saving, including UTF-8 and UTF-16 files with a byte-order mark.
 
 | Action | Shortcut | Menu |
 | --- | --- | --- |
-| New file | ⌘N | Файл → Новый файл |
-| Open files | ⌘O | Файл → Открыть файл… |
-| Open project folder | ⇧⌘O | Файл → Открыть папку… |
-| Save / Save As | ⌘S / ⇧⌘S | Файл → Сохранить / Сохранить как… |
-| Close active file | ⌘W | Файл → Закрыть вкладку |
-| Find in active file | ⌘F | Правка → Найти… |
-| Toggle project tree | ⌥⌘1 | Вид → Дерево проекта |
-| Run active file | ⌘Return | Запуск → Запустить текущий файл |
-| Stop the current job | ⌘. | Запуск → Остановить |
+| New file | ⌘N | File → New File |
+| Open files | ⌘O | File → Open File… |
+| Open project folder | ⇧⌘O | File → Open Folder… |
+| Save / Save As | ⌘S / ⇧⌘S | File → Save / Save As… |
+| Close active file | ⌘W | File → Close Tab |
+| Find in active file | ⌘F | Edit → Find… |
+| Toggle project tree | ⌥⌘1 | View → Project Tree |
+| Run active file | ⌘Return | Run → Run Current File |
+| Stop the current job | ⌘. | Run → Stop |
 
-If files are added outside the editor, use **Вид → Обновить дерево проекта** to refresh the tree.
+If files are added outside the editor, use **View → Refresh Project Tree** to refresh the tree.
 
 ### Language tools
 
@@ -51,12 +51,12 @@ If files are added outside the editor, use **Вид → Обновить дер�
 | `.pl`, `.r`, `.dart` | `perl`, `Rscript`, `dart run` |
 | `.html`, `.htm` | macOS opens the saved file in its default app for HTML |
 
-The C, C++, and Rust actions compile the selected file into a temporary directory and run the executable if compilation succeeds. For a multi-file build, a development server, a test suite, or an extension without a run rule, use **Запуск → Локальная команда…** and enter your project command. For a Python prompt, use **Запуск → Интерактивный Python**. The console runs one job at a time and uses pipes for input and output. Use Terminal for programs that require a full terminal session.
+The C, C++, and Rust actions compile the selected file into a temporary directory and run the executable if compilation succeeds. For a multi-file build, a development server, a test suite, or an extension without a run rule, use **Run → Local Command…** and enter your project command. For a Python prompt, use **Run → Interactive Python**. The console runs one job at a time and uses pipes for input and output. Use Terminal for programs that require a full terminal session.
 
 ### Git and SSH
 
 - **Local Git.** Open an existing repository folder or a file inside it. The **Git** menu shows the short status, stages the current saved file, commits staged changes, and pushes using the repository’s configuration. Git output appears in the console. Configure your Git identity, remote, and credentials with your usual Git tools.
-- **SSH.** Open **SSH → Настройки подключения…** and enter a host such as `user@server`, a port (default `22`), and an optional remote folder. **Подключиться в Terminal** opens an interactive connection in macOS Terminal. **Выполнить команду…** runs a single remote command and puts its output in GoCode. The latter uses SSH batch mode, so set up authentication and trust the host in OpenSSH before using it. Connection fields apply to the current GoCode session.
+- **SSH.** Open **SSH → Connection Settings…** and enter a host such as `user@server`, a port (default `22`), and an optional remote folder. **Connect in Terminal** opens an interactive connection in macOS Terminal. **Run Command…** runs a single remote command and puts its output in GoCode. The latter uses SSH batch mode, so set up authentication and trust the host in OpenSSH before using it. Connection fields apply to the current GoCode session.
 - **Remote Git shortcuts.** Enter `/status`, `/commit Your message`, or `/push` in the SSH command dialog. Set the remote folder to the repository if you want the commands to run there. The commit uses changes already staged on the remote machine.
 
 ## Build from source
@@ -126,7 +126,7 @@ Edit the files under `Source/` with any text editor, then rebuild and reopen you
 | --- | --- |
 | `xcrun` or the macOS SDK is unavailable | Install Xcode or the Command Line Tools and inspect the selected developer directory with `xcode-select -p`. |
 | A language command works in Terminal but GoCode reports it missing | GoCode launches commands through a non-interactive shell. Check the path used in `Console.start(_:)`; tools installed through a shell version manager may require an explicit path or environment setup. |
-| A supported language fails on a project with several source files | Use **Запуск → Локальная команда…** to run the project’s own build or run command from its root folder. |
+| A supported language fails on a project with several source files | Use **Run → Local Command…** to run the project’s own build or run command from its root folder. |
 | A file will not open | Check that it is a regular text file of 10 MB or less, in UTF-8 or UTF-16 with a byte-order mark. |
 | SSH works in Terminal but fails in the GoCode console | Check that the same destination, port, host trust, and credentials work with OpenSSH in batch mode. Use the Terminal option for interactive prompts. |
 
